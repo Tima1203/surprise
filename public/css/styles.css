@@ -1,0 +1,469 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a0b2e 0%, #2c0f4a 50%, #4a1b6b 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Snowflakes */
+.snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(110vh) translateX(20px) rotate(360deg); opacity: 0; }
+}
+
+/* Sticker */
+.sticker {
+  font-size: 8rem;
+  animation: bounce 2s infinite ease-in-out;
+  z-index: 10;
+  margin-bottom: 30px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
+}
+
+/* Question */
+.question {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  z-index: 10;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* Buttons container */
+.buttons {
+  display: flex;
+  gap: 30px;
+  z-index: 10;
+}
+
+/* Buttons */
+.btn {
+  padding: 20px 50px;
+  font-size: 2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+  z-index: -1;
+}
+
+.btn:hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255,255,255,0.5);
+}
+
+/* Gift container */
+.gift-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  z-index: 20;
+}
+
+.gift-title {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  text-shadow: 0 0 30px rgba(255,255,255,0.6);
+}
+
+.gifts-grid {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.gift-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 30px;
+  padding: 30px;
+  width: 300px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+.gift-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 50px rgba(255,255,255,0.4);
+}
+
+.gift-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.gift-card h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.gift-card p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 3rem;
+  cursor: pointer;
+  color: white;
+  background: none;
+  border: none;
+  transition: transform 0.3s ease;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* Gift 1: Photos */
+.photo-gallery {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.photo {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+  transition: transform 0.3s ease;
+}
+
+.photo:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* Gift 2: Music */
+.music-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.vinyl-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.vinyl {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #333 0%, #000 30%, #333 70%, #000 100%);
+  background-size: 20px 20px;
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+  box-shadow: 0 0 40px rgba(255,255,255,0.3);
+}
+
+.vinyl.playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e74c3c;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-container {
+  max-width: 500px;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: black;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Gift 3: Letter */
+.letter-container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  border-radius: 30px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.letter-content {
+  text-align: left;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.letter-content h2 {
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+.letter-content p {
+  margin-bottom: 20px;
+}
+
+.letter-content strong {
+  color: #f1c40f;
+}
+
+/* Appointment form */
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 15px;
+  border-radius: 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #e74c3c;
+  background: rgba(0,0,0,0.5);
+  transform: scale(1.02);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.send-btn {
+  padding: 20px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(231,76,60,0.5);
+}
+
+/* Mail animation */
+.mail-container {
+  position: fixed;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e74c3c;
+  padding: 20px 40px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: bottom 1s ease;
+  z-index: 200;
+  box-shadow: 0 0 50px rgba(231,76,60,0.6);
+}
+
+.mail-container.active {
+  bottom: 50px;
+}
+
+.mail-icon {
+  font-size: 3rem;
+}
+
+.mail-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .question {
+    font-size: 1.8rem;
+  }
+  
+  .sticker {
+    font-size: 5rem;
+  }
+  
+  .gifts-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .music-section {
+    flex-direction: column;
+  }
+}

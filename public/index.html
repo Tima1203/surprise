@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодний подарок</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  
+  <div id="main-content">
+    <div class="sticker">🎅</div>
+    <div class="question" id="question-text">Хочешь получить свой новогодний подарок?</div>
+    <div class="buttons">
+      <button class="btn btn-yes" id="yes-btn">ДА</button>
+      <button class="btn btn-no" id="no-btn">НЕТ</button>
+    </div>
+  </div>
+
+  <div id="gift-menu" class="gift-container">
+    <div class="gift-title">Я знал, что ты скажешь ДА! 🎁</div>
+    <div class="gifts-grid">
+      <div class="gift-card" data-gift="1">
+        <span class="gift-icon">🎁</span>
+      </div>
+      <div class="gift-card" data-gift="2">
+        <span class="gift-icon">🎁</span>
+      </div>
+      <div class="gift-card" data-gift="3">
+        <span class="gift-icon">🎁</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <button class="close-btn" onclick="closeModal(event)">&times;</button>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+  <div class="mail-container" id="mail">
+    <span class="mail-icon">📩</span>
+    <span class="mail-text">Отправлено!</span>
+  </div>
+
+  <script src="js/gift1.js"></script>
+  <script src="js/gift2.js"></script>
+  <script src="js/gift3.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
