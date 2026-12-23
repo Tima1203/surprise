@@ -194,35 +194,21 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.95);
+  background: rgba(0, 0, 0, 0.4);
   z-index: 100;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 20px;
+  padding: 0;
 }
 
 .modal-content {
-  max-width: 90%;
-  max-height: 90vh;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   overflow-y: auto;
   text-align: center;
-}
-
-.close-btn {
-  position: absolute;
-  top: 30px;
-  right: 30px;
-  font-size: 3rem;
-  cursor: pointer;
-  color: white;
-  background: none;
-  border: none;
-  transition: transform 0.3s ease;
-}
-
-.close-btn:hover {
-  transform: rotate(90deg) scale(1.2);
 }
 
 /* Gift 1: Photos */
@@ -235,8 +221,8 @@ body {
 }
 
 .photo {
-  width: 250px;
-  height: 250px;
+  width: 270px;
+  height: 270px;
   object-fit: cover;
   border-radius: 20px;
   box-shadow: 0 0 30px rgba(255,255,255,0.3);
@@ -247,7 +233,7 @@ body {
   transform: scale(1.05) rotate(2deg);
 }
 
-/* Gift 2: Music */
+/* Gift 2: Music & GIF */
 .music-section {
   display: flex;
   align-items: center;
@@ -257,51 +243,12 @@ body {
   margin: 40px 0;
 }
 
-.vinyl-container {
-  position: relative;
+.music-gif {
   width: 300px;
   height: 300px;
-}
-
-.vinyl {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #333 0%, #000 30%, #333 70%, #000 100%);
-  background-size: 20px 20px;
-  animation: spin 4s linear infinite;
-  animation-play-state: paused;
-  box-shadow: 0 0 40px rgba(255,255,255,0.3);
-}
-
-.vinyl.playing {
-  animation-play-state: running;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.play-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #e74c3c;
-  border: none;
-  color: white;
-  font-size: 2rem;
-  cursor: pointer;
-  z-index: 10;
-  transition: transform 0.3s ease;
-}
-
-.play-btn:hover {
-  transform: translate(-50%, -50%) scale(1.1);
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
 }
 
 .video-container {
@@ -319,23 +266,26 @@ body {
   border: none;
 }
 
-/* Gift 3: Letter */
+/* Fullscreen Blurred Container for All 3 Gifts */
 .letter-container {
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 40px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
   background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-  border-radius: 30px;
+  border-radius: 0;
   backdrop-filter: blur(15px);
-  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+  box-shadow: none;
   position: relative;
 }
 
 .letter-content {
+  max-width: 700px;
+  margin: 0 auto 30px auto;
   text-align: left;
   font-size: 1.5rem;
   line-height: 1.8;
-  margin-bottom: 30px;
 }
 
 .letter-content h2 {
@@ -465,5 +415,15 @@ body {
   
   .music-section {
     flex-direction: column;
+  }
+
+  .photo {
+    width: 280px;
+    height: 280px;
+  }
+
+  .music-gif {
+    width: 260px;
+    height: 260px;
   }
 }

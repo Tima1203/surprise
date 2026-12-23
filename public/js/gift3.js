@@ -5,18 +5,9 @@ function showGift3() {
     <div class="letter-container">
       <h2 style="font-size: 2.5rem; margin-bottom: 20px; text-align: center;">Моё новогоднее пожелание 💌</h2>
       <div class="letter-content">
-        <p><strong>Дорогой(ая) [Имя],</strong></p>
-        <p>С наступающим Новым годом! 🎄✨</p>
-        <p>Пусть этот год будет наполнен:</p>
-        <ul style="margin-left: 30px; margin-bottom: 20px;">
-          <li>Счастьем и здоровьем</li>
-          <li>Любовью и теплом близких</li>
-          <li>Невероятными приключениями</li>
-          <li>Реализацией самых смелых мечт</li>
-          <li>И пусть каждый день приносит повод для улыбки! 😊</li>
-        </ul>
-        <p>Спасибо, что ты есть в моей жизни! Пусть наша любовь будет такой же яркой и тёплой, как и это волшебное время года. 🎅❤️</p>
-        <p style="text-align: right; margin-top: 20px;">С любовью, <br>Твой [Имя]</p>
+        <p><strong>${currentGuest.name},</strong></p>
+        ${currentGuest.letterText}
+        <p style="text-align: right; margin-top: 20px;">С любовью, <br>${currentGuest.sender}</p>
       </div>
 
       <button id="appointment-btn" class="send-btn">📅 Назначить встречу</button>
@@ -46,9 +37,10 @@ function showGift3() {
           <button type="submit" class="send-btn">Отправить</button>
         </form>
       </div>
-    </div>
-    <div style="margin-top: 30px;">
-      <button class="btn" style="font-size: 1.5rem; padding: 15px 40px;" onclick="closeModalFromGift3(event)">⬅ Вернуться</button>
+
+      <div style="margin-top: 30px;">
+        <button class="btn" style="font-size: 1.5rem; padding: 15px 40px;" onclick="closeModalFromGift3(event)">⬅ Вернуться</button>
+      </div>
     </div>
   `;
 
@@ -56,7 +48,6 @@ function showGift3() {
 }
 
 function setupAppointmentForm() {
-  // Setup appointment button toggle
   const appointmentBtn = document.getElementById('appointment-btn');
   const appointmentFormContainer = document.getElementById('appointment-form-container');
   
@@ -84,17 +75,11 @@ function setupAppointmentForm() {
     const eventDescription = document.getElementById('event-description').value.trim();
     const meetingPlace = document.getElementById('meeting-place').value.trim();
 
-    // Validate required fields
     if (!fromName || !appointmentDate || !appointmentTime) {
       alert('Пожалуйста, заполните обязательные поля: от кого, дату и время!');
       return;
     }
 
-    console.log('From name:', fromName);
-    console.log('Appointment date:', appointmentDate);
-    console.log('Appointment time:', appointmentTime);
-
-    // Send to server
     try {
       const response = await fetch('/api/submit-gift', {
         method: 'POST',
@@ -108,8 +93,6 @@ function setupAppointmentForm() {
           meetingPlace: meetingPlace
         })
       });
-
-      console.log('Response status:', response.status);
       
       if (response.ok) {
         const mail = document.getElementById('mail');
@@ -121,11 +104,9 @@ function setupAppointmentForm() {
         }, 3000);
       } else {
         const errorText = await response.text();
-        console.error('Server error response:', errorText);
         alert('Ошибка при отправке: ' + errorText);
       }
     } catch (err) {
-      console.error('Ошибка отправки:', err);
       alert('Ошибка при отправке. Проверьте интернет и попробуйте позже. ' + err.message);
     }
   });
